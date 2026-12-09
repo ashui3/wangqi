@@ -2,6 +2,7 @@
   "module": {
     "name": "entry_test",
     "type": "feature",
+    "mainElement": "TestAbility",
     "deviceTypes": [
       "phone",
       "tablet",
@@ -14,6 +15,8 @@
       {
         "name": "TestAbility",
         "srcEntry": "./ets/TestAbility/TestAbility.ets",
+        "startWindowIcon": "$media:icon",
+        "startWindowBackground": "$color:start_window_background",
         "exported": true,
         "skills": [
           {

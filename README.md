@@ -200,7 +200,74 @@ NODE_HOME="C:\\Program Files\\Huawei\\DevEco Studio\\tools\\node" \
 
 编译产物：`entry/build/default/outputs/default/entry-default-unsigned.hap`。
 
-## 六、需求覆盖对照
+## 六、运行截图
+
+> 以下截图均为 DevEco Studio 模拟器上的真实运行画面。
+
+### 6.1 系统架构
+
+![三层架构图](docs/screenshots/architecture.png)
+
+### 6.2 设备页
+
+默认内置 4 类设备（主灯、空调、窗帘、加湿器），可手动开关、调节数值。
+
+![设备页](docs/screenshots/device_page.jpeg)
+
+### 6.3 规则页
+
+内置 5 条联动规则，含双条件 AND 规则（「高温且有人开空调」）与 OR 规则（「强光关窗帘」），支持新增、编辑、删除、启停。
+
+![规则页](docs/screenshots/rule_page.jpeg)
+
+### 6.4 环境页
+
+可拖动温度、湿度、光照滑块，切换「是否有人」开关，模拟真实宿舍环境。
+
+![环境页](docs/screenshots/env_page.jpeg)
+
+### 6.5 场景页
+
+内置多组预设场景（夏日午后、深夜无人、干燥冬季、超高温冲突），一键载入环境。
+
+![场景页](docs/screenshots/scene_page.jpeg)
+
+### 6.6 设备联动与冲突裁决
+
+环境满足条件时设备自动联动；多条规则操控同一设备时按优先级裁决，后执行者覆盖前者。
+
+![设备联动冲突结果](docs/screenshots/device_conflict.jpeg)
+
+![冲突日志标记](docs/screenshots/conflict_log.jpeg)
+
+### 6.7 执行日志
+
+日志页按时间倒序展示触发记录，含触发条件、设备变化、执行顺序、冲突说明。
+
+![执行日志](docs/screenshots/log_page.jpeg)
+
+### 6.8 单元测试结果
+
+基于 `@ohos/hypium` 编写 17 条自动化测试用例，覆盖正常、边界、异常三类场景，全部通过。
+
+![测试结果 ConditionEvaluator](docs/screenshots/test_conditionevaluator.png)
+
+![测试结果 RuleEngine](docs/screenshots/test_ruleengine.png)
+
+## 七、演示视频
+
+项目附带了完整的运行演示录屏，覆盖以下闭环流程：
+
+1. 进入设备页，查看默认 4 类设备；
+2. 在规则页新增/编辑规则；
+3. 在环境页调节温度、湿度、光照、是否有人；
+4. 观察设备联动（如温度>28 且有人 → 空调自动打开）；
+5. 载入「超高温冲突」场景，观察优先级冲突裁决与 [冲突] 日志标记；
+6. 退出进程重启，验证设备/规则/日志的持久化恢复。
+
+> 由于视频体积较大未纳入 Git 仓库，请从课程提交附件或项目发布包中获取 `demo.mp4`（存放于 `docs/demo/` 目录）。
+
+## 八、需求覆盖对照
 
 | 验收点 | 覆盖位置 |
 | --- | --- |
@@ -218,19 +285,19 @@ NODE_HOME="C:\\Program Files\\Huawei\\DevEco Studio\\tools\\node" \
 | 事件通信 | `common/EventBus.ets`（emitter） |
 | 单元测试 | `entry/src/ohosTest/ets/test/*.test.ets` |
 
-## 七、参考项目
+## 九、参考项目
 
 - [zhyU0-0/Intelligent_furnitures_control_app](https://github.com/zhyU0-0/Intelligent_furnitures_control_app) —— OpenHarmony 智能家居场景控制系统（RDB 存储 + 场景控制）
 - [Explore-In-HMOS/smart-home](https://github.com/Explore-In-HMOS/smart-home) —— ArkTS 智能灯控，Store/Reducer/ViewModel 分层
 - [Explore-In-HMOS/smart-music-scheduler](https://github.com/Explore-In-HMOS/smart-music-scheduler) —— 定时触发 + 动作模式
 
-## 八、项目文档
+## 十、项目文档
 
 | 文档 | 说明 |
 | --- | --- |
 | [docs/软件需求说明书.md](docs/软件需求说明书.md) | 选题功能、模块、数据模型、接口、分工、测试与验收方式 |
 | [docs/GitHub协作约定.md](docs/GitHub协作约定.md) | 分支策略、提交规范、模块接口约定、分工表 |
 
-## 九、License
+## 十一、License
 
 Apache-2.0

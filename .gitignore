@@ -8,3 +8,8 @@
 /entry/.preview
 **/.DS_Store
 *.log
+
+# 演示录屏（体积大，不入库）
+/docs/demo/*.mp4
+/docs/demo/*.webm
+/docs/demo/*.mov

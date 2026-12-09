@@ -1,5 +1,3 @@
-import { Component } from '@kit.ArkUI';
-
 @Entry
 @Component
 struct Index {
